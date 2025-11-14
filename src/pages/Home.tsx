@@ -13,6 +13,9 @@ export default function Home() {
     next: "",
     previous: "",
   });
+  const [selectedPerson, setSelectedPerson] = useState<PersonInterface | null>(
+    null
+  );
 
   const fetchPeople = async (url?: string) => {
     const data = await getPeopleList(url);
@@ -27,13 +30,6 @@ export default function Home() {
     fetchPeople();
   }, []);
 
-  const [selectedPerson, setSelectedPerson] = useState<PersonInterface | null>(
-    null
-  );
-  const handlePersonClick = (person: PersonInterface) => {
-    setSelectedPerson(person);
-  };
-
   return (
     <div className="flex justify-center mt-20">
       <div className="w-96 h-[600px] flex flex-col">
@@ -41,7 +37,7 @@ export default function Home() {
           {!selectedPerson ? (
             <PeopleList
               peopleList={peopleList ?? []}
-              handlePersonClick={handlePersonClick}
+              handlePersonClick={(person) => setSelectedPerson(person)}
             />
           ) : (
             <PersonModal
@@ -54,6 +50,7 @@ export default function Home() {
         <div className="flex justify-between">
           <button
             type="button"
+            disabled={!pagination.previous}
             className="rounded-md bg-gray-600 px-3 py-2 text-sm font-semibold text-white  hover:bg-gray-500"
             onClick={() => fetchPeople(pagination.previous)}
           >
